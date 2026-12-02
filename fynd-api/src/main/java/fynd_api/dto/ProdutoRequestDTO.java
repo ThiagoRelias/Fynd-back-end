@@ -17,7 +17,7 @@ public record ProdutoRequestDTO(
         @PositiveOrZero(message = "A quantidade não pode ser negativa")
         Integer quantidade,
 
-        @NotBlank(message = "A imagem é obrigatória")
+        @NotNull(message = "A imagem é obrigatória")
         String imagemUrl,
 
         @NotBlank(message = "Encontrado em é obrigatório")

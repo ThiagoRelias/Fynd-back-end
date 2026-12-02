@@ -1,5 +1,6 @@
 package fynd_api.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -20,6 +21,7 @@ public class Solicitacao {
     @ManyToOne(optional = false)
     @JoinColumn(name = "produto_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
+    @JsonIgnoreProperties({"possiveisDonos", "hibernateLazyInitializer", "handler"})
     private Produto produto;
 
     @Column(nullable = false)
