@@ -10,6 +10,8 @@ import lombok.Setter;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Getter
@@ -23,14 +25,14 @@ public class Produto {
     @Column(nullable = false)
     private String nome;
 
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String descricao;
 
     @Column(nullable = false)
     private Integer quantidade;
 
     @JsonSerialize(using = UploadConfig.class)
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String imagemUrl;
 
     @Column(nullable = false)
@@ -50,6 +52,9 @@ public class Produto {
     private StatusObjeto status;
 
     private LocalDateTime dataDevolucao;
+
+    @Transient
+    private List<Solicitacao> possiveisDonos = new ArrayList<>();
 
     @PrePersist
     public void aoCriar() {
