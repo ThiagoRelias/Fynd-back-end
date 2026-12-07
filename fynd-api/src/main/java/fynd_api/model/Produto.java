@@ -30,7 +30,7 @@ public class Produto {
     private Integer quantidade;
 
     @JsonSerialize(using = UploadConfig.class)
-    @Column(nullable = false)
+    @Column(nullable = false, length = 2048)
     private String imagemUrl;
 
     @Column(nullable = false)

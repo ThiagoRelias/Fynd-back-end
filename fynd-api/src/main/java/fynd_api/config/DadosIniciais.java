@@ -32,6 +32,7 @@ public class DadosIniciais implements CommandLineRunner {
     public void run(String... args) {
         ajustarColunaStatus("produto");
         ajustarColunaStatus("objeto");
+        aumentarColunaImagem();
 
         deixarCategoriasMinusculas();
         CATEGORIAS_FIXAS.forEach(categoriaService::buscarOuCriar);
@@ -72,6 +73,10 @@ public class DadosIniciais implements CommandLineRunner {
     private void ajustarColunaStatus(String tabela) {
         jdbcTemplate.execute("ALTER TABLE " + tabela + " MODIFY status VARCHAR(20) NOT NULL");
         jdbcTemplate.update("UPDATE " + tabela + " SET status = 'AGUARDANDO_DONO' WHERE status = 'AGUARDADNDO_DONO'");
+    }
+
+    private void aumentarColunaImagem() {
+        jdbcTemplate.execute("ALTER TABLE produto MODIFY imagem_url VARCHAR(2048) NOT NULL");
     }
 
     private void deixarCategoriasMinusculas() {

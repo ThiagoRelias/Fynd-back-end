@@ -26,12 +26,12 @@ public class StatsService {
                 .filter(p -> p.getStatus() == StatusObjeto.DEVOLVIDO)
                 .count();
 
-        double tempoMedioDias = produtos.stream()
+        double tempoMedioMinutos = produtos.stream()
                 .filter(p -> p.getStatus() == StatusObjeto.DEVOLVIDO && p.getDataDevolucao() != null)
-                .mapToDouble(p -> Duration.between(p.getDataCadastro(), p.getDataDevolucao()).toHours() / 24.0)
+                .mapToLong(p -> Duration.between(p.getDataCadastro(), p.getDataDevolucao()).toMinutes())
                 .average()
                 .orElse(0);
 
-        return new StatsResponseDTO(total, total - devolvidos, devolvidos, Math.round(tempoMedioDias * 10) / 10.0);
+        return new StatsResponseDTO(total, total - devolvidos, devolvidos, Math.round(tempoMedioMinutos));
     }
 }

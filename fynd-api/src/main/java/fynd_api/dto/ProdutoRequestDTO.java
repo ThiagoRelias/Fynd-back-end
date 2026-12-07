@@ -1,5 +1,7 @@
 package fynd_api.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import fynd_api.config.DataConfig;
 import fynd_api.model.StatusObjeto;
 import jakarta.validation.constraints.*;
 
@@ -24,6 +26,7 @@ public record ProdutoRequestDTO(
         String encontradoEm,
 
         @PastOrPresent(message = "A data em que foi encontrado não pode ser no futuro")
+        @JsonDeserialize(using = DataConfig.class)
         LocalDate dataEncontrado,
 
         @NotBlank(message = "A categoria é obrigatória")

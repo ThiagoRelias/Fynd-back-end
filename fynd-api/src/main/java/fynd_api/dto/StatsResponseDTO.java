@@ -4,5 +4,5 @@ public record StatsResponseDTO(
         long total,
         long aguardandoDono,
         long devolvidos,
-        double tempoMedioDias
+        long tempoMedioDias
 ) {}
