@@ -18,8 +18,7 @@ public class Imagem {
     @Column(nullable = false, length = 50)
     private String tipo;
 
-    @Lob
-    @Column(nullable = false, columnDefinition = "LONGBLOB")
+    @Column(nullable = false)
     private byte[] dados;
 
     @Column(nullable = false, updatable = false)

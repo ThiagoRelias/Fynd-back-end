@@ -2,7 +2,8 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/fynd-api.iml" filepath="$PROJECT_DIR$/.idea/fynd-api.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/Fynd-back-end.iml" filepath="$PROJECT_DIR$/.idea/Fynd-back-end.iml" />
+      <module fileurl="file://$PROJECT_DIR$/fynd-api/fynd-api.iml" filepath="$PROJECT_DIR$/fynd-api/fynd-api.iml" />
     </modules>
   </component>
 </project>

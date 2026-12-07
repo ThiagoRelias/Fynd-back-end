@@ -14,8 +14,7 @@ import java.util.List;
 public class DadosIniciais implements CommandLineRunner {
 
     private static final List<String> CATEGORIAS_FIXAS = List.of(
-            "eletrônicos", "documentos", "roupas", "acessórios",
-            "chaves", "bolsas e mochilas", "outros"
+            "eletrônicos", "documentos", "roupas", "acessórios", "chaves", "bolsas e mochilas", "outros"
     );
 
     private final JdbcTemplate jdbcTemplate;
@@ -30,10 +29,9 @@ public class DadosIniciais implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        ajustarColunaStatus("produto");
-        ajustarColunaStatus("objeto");
-        aumentarColunaImagem();
-
+        ajustarTamanhoColunas();
+        corrigirStatusInvalido("produto");
+        corrigirStatusInvalido("objeto");
         deixarCategoriasMinusculas();
         CATEGORIAS_FIXAS.forEach(categoriaService::buscarOuCriar);
 
@@ -44,7 +42,6 @@ public class DadosIniciais implements CommandLineRunner {
                 "outros",
                 "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRggEiBPMkZqqkDrT76PP-69_NgZZIL8laT-tHuzEbOwA&s"
         );
-
         cadastrarExemplo(
                 "Produto de teste 2",
                 "Produto cadastrado automaticamente para testar os cards.",
@@ -52,7 +49,6 @@ public class DadosIniciais implements CommandLineRunner {
                 "outros",
                 "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMO6SB1SdJ4jszgeTZO8HrkjlvWbGenYh0rZa0pyjMFI-Jtx6Y_Il2uh0q&s=10"
         );
-
         cadastrarExemplo(
                 "Produto de teste 3",
                 "Produto cadastrado automaticamente para testar os cards.",
@@ -60,7 +56,6 @@ public class DadosIniciais implements CommandLineRunner {
                 "outros",
                 "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmuLK3Rvwm-z2Z7k2UJmM-Bm_EkZ_Xf0pbKS2d5gOi2skVz3Rmd-qyPUG2&s=10"
         );
-
         cadastrarExemplo(
                 "Produto de teste 4",
                 "Produto cadastrado automaticamente para testar os cards.",
@@ -70,13 +65,15 @@ public class DadosIniciais implements CommandLineRunner {
         );
     }
 
-    private void ajustarColunaStatus(String tabela) {
-        jdbcTemplate.execute("ALTER TABLE " + tabela + " MODIFY status VARCHAR(20) NOT NULL");
-        jdbcTemplate.update("UPDATE " + tabela + " SET status = 'AGUARDANDO_DONO' WHERE status = 'AGUARDADNDO_DONO'");
+    private void ajustarTamanhoColunas() {
+        jdbcTemplate.execute("ALTER TABLE produto ALTER COLUMN descricao TYPE TEXT");
+        jdbcTemplate.execute("ALTER TABLE produto ALTER COLUMN imagem_url TYPE TEXT");
     }
 
-    private void aumentarColunaImagem() {
-        jdbcTemplate.execute("ALTER TABLE produto MODIFY imagem_url VARCHAR(2048) NOT NULL");
+    private void corrigirStatusInvalido(String tabela) {
+        jdbcTemplate.update(
+                "UPDATE " + tabela + " SET status = 'AGUARDANDO_DONO' WHERE status = 'AGUARDADNDO_DONO'"
+        );
     }
 
     private void deixarCategoriasMinusculas() {
@@ -89,7 +86,6 @@ public class DadosIniciais implements CommandLineRunner {
         if (existentes != null && existentes > 0) {
             return;
         }
-
         Produto produto = new Produto();
         produto.setNome(nome);
         produto.setDescricao(descricao);
