@@ -30,6 +30,7 @@ public class DadosIniciais implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
+        ajustarTamanhoColunas();
         corrigirStatusInvalido("produto");
         corrigirStatusInvalido("objeto");
 
@@ -68,9 +69,11 @@ public class DadosIniciais implements CommandLineRunner {
                 "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAeSgrywiC0-z3r8-x1SJF6Xs-0BuM0gG4nEpnjXgtHQ&s=10"
         );
     }
+    private void ajustarTamanhoColunas() {
+        jdbcTemplate.execute("ALTER TABLE produto ALTER COLUMN descricao TYPE TEXT");
+        jdbcTemplate.execute("ALTER TABLE produto ALTER COLUMN imagem_url TYPE TEXT");
+    }
 
-    // Compatível com PostgreSQL: o Hibernate já cria a coluna status como
-    // varchar(20) not null, então só corrigimos dados antigos com o typo.
     private void corrigirStatusInvalido(String tabela) {
         jdbcTemplate.update(
                 "UPDATE " + tabela + " SET status = 'AGUARDANDO_DONO' WHERE status = 'AGUARDADNDO_DONO'"

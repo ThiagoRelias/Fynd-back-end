@@ -5,6 +5,7 @@ import fynd_api.exception.RecursoNaoEncontradoException;
 import fynd_api.model.Produto;
 import fynd_api.model.StatusObjeto;
 import fynd_api.repository.ProdutoRepository;
+import fynd_api.repository.SolicitacaoRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -16,19 +17,27 @@ public class ProdutoService {
 
     private final ProdutoRepository repository;
     private final CategoriaService categoriaService;
+    private final SolicitacaoRepository solicitacaoRepository;
 
-    public ProdutoService(ProdutoRepository repository, CategoriaService categoriaService) {
+    public ProdutoService(ProdutoRepository repository,
+                          CategoriaService categoriaService,
+                          SolicitacaoRepository solicitacaoRepository) {
         this.repository = repository;
         this.categoriaService = categoriaService;
+        this.solicitacaoRepository = solicitacaoRepository;
     }
 
     public List<Produto> listar() {
-        return repository.findAll();
+        List<Produto> produtos = repository.findAll();
+        produtos.forEach(this::carregarPossiveisDonos);
+        return produtos;
     }
 
     public Produto buscarPorId(Long id) {
-        return repository.findById(id)
+        Produto produto = repository.findById(id)
                 .orElseThrow(() -> new RecursoNaoEncontradoException(id));
+        carregarPossiveisDonos(produto);
+        return produto;
     }
 
     public Produto criar(ProdutoRequestDTO dados) {
@@ -76,6 +85,12 @@ public class ProdutoService {
         } else {
             produto.setDataDevolucao(null);
         }
+    }
+
+    private void carregarPossiveisDonos(Produto produto) {
+        produto.setPossiveisDonos(
+                solicitacaoRepository.findByProdutoIdOrderByDataSolicitacaoDesc(produto.getId())
+        );
     }
 
     private String caminhoLocal(String url) {
